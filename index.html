@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deck & Claws — Press Kit</title>
+<style>
+  @font-face { font-family: "Jersey 15"; src: url("images/Jersey15-Regular.ttf"); }
+  :root {
+    --ink: #26221e; --ink2: #3d342e; --ink3: #49443f; --grey: #716e67;
+    --paper: #e4ded8; --cream: #f3ebdb; --gold: #cea056; --brown: #9d7134;
+    --red: #be3f3e; --red2: #862c2b; --blue: #7095a7; --blue2: #506d7c; --green: #738c6d;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--ink); color: var(--paper); font: 17px/1.6 "Segoe UI", system-ui, sans-serif; }
+  h1, h2, h3, nav, .tag, th, .btn { font-family: "Jersey 15", "Segoe UI", sans-serif; font-weight: normal; letter-spacing: .5px; }
+  a { color: var(--gold); }
+  .hero { position: relative; min-height: 520px; background: #000 url("images/keyart.png") right center / cover no-repeat; display: flex; align-items: center; }
+  .hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 120px; background: linear-gradient(transparent, var(--ink)); }
+  .hero .in { position: relative; z-index: 1; width: min(1100px, 92%); margin: 0 auto; }
+  .hero img { width: min(420px, 70vw); image-rendering: pixelated; display: block; }
+  .hero p { max-width: 430px; font-size: 20px; color: var(--cream); margin: 18px 0 0; text-shadow: 0 2px 0 #000; }
+  .tag { display: inline-block; margin-top: 16px; padding: 4px 12px; background: var(--red); color: var(--cream); font-size: 22px; }
+  nav { position: sticky; top: 0; z-index: 5; background: var(--ink2); border-bottom: 3px solid var(--ink3); }
+  nav .in { width: min(1100px, 92%); margin: 0 auto; display: flex; flex-wrap: wrap; gap: 4px 22px; padding: 8px 0; font-size: 22px; }
+  nav a { color: var(--paper); text-decoration: none; }
+  nav a:hover { color: var(--gold); }
+  main { width: min(1100px, 92%); margin: 0 auto; padding: 10px 0 70px; }
+  section { padding-top: 46px; }
+  h2 { font-size: 40px; margin: 0 0 14px; color: var(--cream); border-bottom: 3px solid var(--red); display: inline-block; padding-right: 26px; line-height: 1.15; }
+  h3 { font-size: 26px; margin: 22px 0 6px; color: var(--gold); }
+  .cols { display: grid; grid-template-columns: 340px 1fr; gap: 40px; align-items: start; }
+  table { border-collapse: collapse; width: 100%; background: var(--ink2); }
+  th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 2px solid var(--ink); }
+  th { color: var(--gold); font-size: 21px; width: 42%; white-space: nowrap; }
+  .tba { color: var(--blue); font-style: italic; }
+  ul { padding-left: 22px; margin: 8px 0; }
+  li { margin: 6px 0; }
+  li b { color: var(--cream); }
+  .panel { background: var(--ink2); border: 3px solid var(--ink3); padding: 18px 22px; }
+  .yt { position: relative; aspect-ratio: 16 / 9; background: #000; border: 3px solid var(--ink3); }
+  .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .card { background: var(--ink2); border: 3px solid var(--ink3); padding: 12px; text-align: center; }
+  .card .pic { height: 210px; display: flex; align-items: flex-end; justify-content: center; }
+  .card img { max-width: 100%; max-height: 210px; image-rendering: pixelated; }
+  .card div.name { font-family: "Jersey 15", sans-serif; font-size: 24px; color: var(--cream); margin-top: 8px; }
+  .card small { color: var(--grey); }
+  .wide { background: var(--ink2); border: 3px solid var(--ink3); padding: 14px; text-align: center; }
+  .wide img { max-width: 100%; image-rendering: pixelated; }
+  .wide.light { background: var(--cream); }
+  .gifs { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+  .gif { margin: 0; background: var(--ink2); border: 3px solid var(--ink3); }
+  .gif img, .gif video { display: block; width: 100%; height: auto; cursor: zoom-in; }
+  #zoom { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.9); display: none; align-items: center; justify-content: center; cursor: zoom-out; }
+  #zoom.on { display: flex; }
+  #zoom img, #zoom video { max-width: 96vw; max-height: 94vh; width: auto; height: auto; border: 3px solid var(--ink3); background: #000; }
+  .gif figcaption { font-family: "Jersey 15", sans-serif; font-size: 26px; color: var(--cream); text-align: center; padding: 4px 0 6px; }
+  .laws { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
+  .law { display: flex; align-items: center; gap: 16px; padding: 6px 14px; min-height: 112px;
+         border: 16px solid transparent; border-image: url("images/laws/panel.png") 8 fill / 16px; image-rendering: pixelated; }
+  .law img { width: 72px; height: 72px; flex: none; image-rendering: pixelated; }
+  .law .lt { font-family: "Jersey 15", sans-serif; font-size: 28px; line-height: 1; color: #ff4f5b; margin-bottom: 4px; }
+  .law .ld { font-family: "Jersey 15", sans-serif; font-size: 21px; line-height: 1.1; color: var(--cream); }
+  .btn { display: inline-block; margin: 6px 8px 0 0; padding: 4px 14px; background: var(--gold); color: var(--ink); text-decoration: none; font-size: 22px; }
+  .btn:hover { background: var(--cream); }
+  .swatches { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .swatches span { width: 58px; height: 58px; display: flex; align-items: flex-end; justify-content: center; font: 11px/1.8 Consolas, monospace; color: #fff; text-shadow: 0 1px 0 #000; border: 2px solid #000; }
+  footer { border-top: 3px solid var(--ink3); padding: 22px 0; text-align: center; color: var(--grey); font-size: 14px; }
+  @media (max-width: 800px) { .cols { grid-template-columns: 1fr; } .hero { min-height: 420px; background-position: 70% center; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="in">
+    <img src="images/logo.png" alt="Deck & Claws logo">
+    <p>A pixel-art roguelike deckbuilder where every card you play brings the enemy's strike closer.</p>
+    <span class="tag">PRESS KIT</span>
+  </div>
+</header>
+
+<nav><div class="in">
+  <a href="#facts">Fact sheet</a>
+  <a href="#about">Description</a>
+  <a href="#features">Features</a>
+  <a href="#trailer">Trailer</a>
+  <a href="#gameplay">Gameplay</a>
+  <a href="#characters">Characters</a>
+  <a href="#laws">Laws</a>
+  <a href="#logo">Logo &amp; art</a>
+  <a href="#contact">Contact</a>
+</div></nav>
+
+<main>
+
+<section id="facts">
+  <div class="cols">
+    <div>
+      <h2>Fact sheet</h2>
+      <table>
+        <tr><th>Title</th><td>Deck &amp; Claws</td></tr>
+        <tr><th>Genre</th><td>Roguelike deckbuilder, turn-based strategy</td></tr>
+        <tr><th>Players</th><td>Single player</td></tr>
+        <tr><th>Developer</th><td>Big Bite Games</td></tr>
+        <tr><th>Based in</th><td>Ukraine</td></tr>
+        <tr><th>Platforms</th><td>PC (Steam)</td></tr>
+        <tr><th>Release date</th><td class="tba">to be announced</td></tr>
+        <tr><th>Engine</th><td>Unity 6</td></tr>
+        <tr><th>Languages</th><td>English</td></tr>
+        <tr><th>Website / store</th><td class="tba">to be announced</td></tr>
+        <tr><th>Press contact</th><td><a href="mailto:tutevych5@gmail.com">tutevych5@gmail.com</a></td></tr>
+      </table>
+    </div>
+    <div id="about">
+      <h2>Description</h2>
+      <p><b>Deck &amp; Claws</b> is a pixel-art roguelike deckbuilder about Sir Hopford crossing a forest ruled by armed beasts.</p>
+      <p>Its core twist is time: there are no fixed turns of energy. Every card you play fills the enemy's orbs, and when they are full, it strikes. Each card also gets more expensive every time you use it, so the strongest move is never the one you can repeat forever. You always see what the enemy intends and decide how much you can afford before it acts.</p>
+      <p>Bosses bend the fight with <b>Laws</b> — rules both sides must obey, like “only one kind of action per turn”.</p>
+      <p>Between battles you explore a hand-built map: shrines, traders, gear, and tavern mini-games of dice and nerve.</p>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <h2>Features</h2>
+  <ul>
+    <li><b>Your cards are the enemy's clock.</b> Every card you play fills the enemy's orbs; when they are full, it makes its move. Greed and caution are measured in the same currency.</li>
+    <li><b>Cards that wear out.</b> A card costs more each time it is played in a battle, so no single combo carries a whole fight.</li>
+    <li><b>Boss Laws.</b> 21 battle-wide rules that apply to both sides and rewrite the basics: Heavy Air, Mirror, Sudden Death, Sweet Venom, Single Mind and more.</li>
+    <li><b>Bosses with a second phase.</b> At zero HP the Bear Crusher does not fall — it rises again with claws out, new moves and fresh armor.</li>
+    <li><b>A bestiary of 30+ beasts,</b> each hand-animated in pixel art with its own tricks: one hides in its shell, another ends your turn after a set number of cards.</li>
+    <li><b>Build your frog.</b> 45+ cards, 55+ pieces of gear and pocket items, and 40 status effects to combine.</li>
+    <li><b>More than fights.</b> A hand-built map of forest shrines, traders and tavern games — dice, arm wrestling, Fan-Tan, Shut the Box — where you can win big or lose your boots.</li>
+  </ul>
+</section>
+
+<section id="trailer">
+  <h2>Trailer</h2>
+  <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/DZo9tdHCVfk" title="Deck &amp; Claws trailer" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  <a class="btn" href="https://youtu.be/DZo9tdHCVfk" target="_blank" rel="noopener">Watch on YouTube</a>
+</section>
+
+<section id="gameplay">
+  <h2>Gameplay</h2>
+  <div class="gifs">
+    <figure class="gif"><video src="images/gameplay_movement.mp4" width="1920" height="1080" autoplay loop muted playsinline preload="auto"></video><figcaption>Movement</figcaption></figure>
+    <figure class="gif"><video src="images/gameplay_combat.mp4" width="1920" height="1080" autoplay loop muted playsinline preload="auto"></video><figcaption>Combat</figcaption></figure>
+    <figure class="gif"><video src="images/gameplay_laws.mp4" width="1920" height="1080" autoplay loop muted playsinline preload="auto"></video><figcaption>Laws</figcaption></figure>
+    <figure class="gif"><video src="images/gameplay_clip.mp4" width="1920" height="1080" autoplay loop muted playsinline preload="auto"></video><figcaption>Events</figcaption></figure>
+    <figure class="gif"><video src="images/gameplay_minigames.mp4" width="1920" height="1080" autoplay loop muted playsinline preload="auto"></video><figcaption>Minigames</figcaption></figure>
+    <figure class="gif"><video src="images/gameplay_arena.mp4" width="1920" height="1080" autoplay loop muted playsinline preload="auto"></video><figcaption>Arena</figcaption></figure>
+  </div>
+</section>
+
+<section id="characters">
+  <h2>Characters</h2>
+  <p>Sprites are shown at 4× with no smoothing. All files are transparent PNGs in the <code>images</code> folder.</p>
+  <div class="wide light"><img src="images/enemies_lineup.png" alt="Enemy line-up"></div>
+  <a class="btn" href="images/enemies_lineup.png" download>Download line-up</a>
+  <h3>Cast</h3>
+  <div class="grid">
+    <div class="card"><div class="pic"><img src="images/hero_frog.png" alt=""></div><div class="name">Sir Hopford</div><small>the hero</small></div>
+    <div class="card"><div class="pic"><img src="images/enemy_bear_crusher.png" alt=""></div><div class="name">Bear Crusher</div><small>boss of chapter one</small></div>
+    <div class="card"><div class="pic"><img src="images/enemy_bison_priest.png" alt=""></div><div class="name">Bison Priest</div><small>enemy</small></div>
+    <div class="card"><div class="pic"><img src="images/enemy_hedgehog_brute.png" alt=""></div><div class="name">Hedgehog Brute</div><small>enemy</small></div>
+    <div class="card"><div class="pic"><img src="images/enemy_squirrel_axe.png" alt=""></div><div class="name">Squirrel Axeman</div><small>enemy</small></div>
+    <div class="card"><div class="pic"><img src="images/enemy_honey_badger.png" alt=""></div><div class="name">Honey Badger</div><small>enemy</small></div>
+    <div class="card"><div class="pic"><img src="images/enemy_mouse_rogue.png" alt=""></div><div class="name">Mouse Rogue</div><small>enemy</small></div>
+    <div class="card"><div class="pic"><img src="images/enemy_mouse_gnome.png" alt=""></div><div class="name">Mouse Gnome</div><small>enemy</small></div>
+    <div class="card"><div class="pic"><img src="images/enemy_bat_stalker.png" alt=""></div><div class="name">Bat Bandit</div><small>enemy</small></div>
+    <div class="card"><div class="pic"><img src="images/enemy_bat_fiend.png" alt=""></div><div class="name">Bat Fiend</div><small>enemy</small></div>
+    <div class="card"><div class="pic"><img src="images/enemy_bull_brute.png" alt=""></div><div class="name">Bull Brute</div><small>enemy</small></div>
+    <div class="card"><div class="pic"><img src="images/enemy_goat_knight.png" alt=""></div><div class="name">Goat Knight</div><small>enemy</small></div>
+    <div class="card"><div class="pic"><img src="images/enemy_hare_rogue.png" alt=""></div><div class="name">Hare Rogue</div><small>elite enemy</small></div>
+    <div class="card"><div class="pic"><img src="images/enemy_hedgehog_spearman.png" alt=""></div><div class="name">Hedgehog Guard</div><small>enemy</small></div>
+    <div class="card"><div class="pic"><img src="images/enemy_lion_paladin.png" alt=""></div><div class="name">Lion Paladin</div><small>elite enemy</small></div>
+    <div class="card"><div class="pic"><img src="images/enemy_monkey_bard.png" alt=""></div><div class="name">Monkey Bard</div><small>enemy</small></div>
+    <div class="card"><div class="pic"><img src="images/enemy_mouse_spear.png" alt=""></div><div class="name">Mouse Spearman</div><small>enemy</small></div>
+    <div class="card"><div class="pic"><img src="images/enemy_old_lion.png" alt=""></div><div class="name">Old Lion</div><small>enemy</small></div>
+    <div class="card"><div class="pic"><img src="images/enemy_unicorn_monk.png" alt=""></div><div class="name">Unicorn Monk</div><small>enemy</small></div>
+    <div class="card"><div class="pic"><img src="images/enemy_stag_warden.png" alt=""></div><div class="name">Stag Warden</div><small>enemy</small></div>
+  </div>
+</section>
+
+<section id="laws">
+  <h2>Laws</h2>
+  <p>A boss brings its Laws into the fight: when the battle starts they drop onto the screen and stay there. Each Law changes the rules for <b>both</b> sides.</p>
+  <div class="laws">
+    <div class="law"><img src="images/laws/alternation.png" alt=""><div><div class="lt">Alternation</div><div class="ld">You can't play two cards of the same kind in a row.</div></div></div>
+    <div class="law"><img src="images/laws/berserk.png" alt=""><div><div class="lt">Berserk</div><div class="ld">Below half HP, attacks deal double damage.</div></div></div>
+    <div class="law"><img src="images/laws/ceiling.png" alt=""><div><div class="lt">Ceiling</div><div class="ld">No hit can deal more than 6 damage.</div></div></div>
+    <div class="law"><img src="images/laws/contagion.png" alt=""><div><div class="lt">Contagion</div><div class="ld">Negative effects are applied twice as strong.</div></div></div>
+    <div class="law"><img src="images/laws/escalation.png" alt=""><div><div class="lt">Escalation</div><div class="ld">Each turn, all attacks deal 1 more damage than the turn before.</div></div></div>
+    <div class="law"><img src="images/laws/first_blood.png" alt=""><div><div class="lt">First Blood</div><div class="ld">The first attack each turn deals double damage. The others deal 1.</div></div></div>
+    <div class="law"><img src="images/laws/heavy_air.png" alt=""><div><div class="lt">Heavy Air</div><div class="ld">Block is not lost at the end of the turn.</div></div></div>
+    <div class="law"><img src="images/laws/lasting.png" alt=""><div><div class="lt">Lasting</div><div class="ld">Effects do not go down at the end of the turn.</div></div></div>
+    <div class="law"><img src="images/laws/low_guard.png" alt=""><div><div class="lt">Low Guard</div><div class="ld">At the end of your turn, whoever has less Block takes 10 damage.</div></div></div>
+    <div class="law"><img src="images/laws/mirror.png" alt=""><div><div class="lt">Mirror</div><div class="ld">Any effect put on one side is put on both.</div></div></div>
+    <div class="law"><img src="images/laws/pain_armor.png" alt=""><div><div class="lt">Pain Armor</div><div class="ld">When you would gain Block, you take that much damage instead.</div></div></div>
+    <div class="law"><img src="images/laws/poison_heal.png" alt=""><div><div class="lt">Poison Heal</div><div class="ld">Healing gives that much Poison instead.</div></div></div>
+    <div class="law"><img src="images/laws/recoil.png" alt=""><div><div class="lt">Recoil</div><div class="ld">Every attack also hits the attacker for the same damage.</div></div></div>
+    <div class="law"><img src="images/laws/reflect.png" alt=""><div><div class="lt">Reflect</div><div class="ld">Damage absorbed by Block is dealt back to the attacker.</div></div></div>
+    <div class="law"><img src="images/laws/shared_blood.png" alt=""><div><div class="lt">Shared Blood</div><div class="ld">Healing heals both sides.</div></div></div>
+    <div class="law"><img src="images/laws/shattered_shield.png" alt=""><div><div class="lt">Shattered Shield</div><div class="ld">When Block runs out, it deals that much damage to the other side.</div></div></div>
+    <div class="law"><img src="images/laws/single_mind.png" alt=""><div><div class="lt">Single Mind</div><div class="ld">Each turn, a side can do only one kind of action: the first it makes.</div></div></div>
+    <div class="law"><img src="images/laws/spite.png" alt=""><div><div class="lt">Spite</div><div class="ld">Whoever loses HP gains 1 Strength.</div></div></div>
+    <div class="law"><img src="images/laws/sudden_death.png" alt=""><div><div class="lt">Sudden Death</div><div class="ld">After the first turn, both sides take 3 damage each turn, doubled every turn.</div></div></div>
+    <div class="law"><img src="images/laws/sweet_venom.png" alt=""><div><div class="lt">Sweet Venom</div><div class="ld">Poison heals instead of hurting.</div></div></div>
+    <div class="law"><img src="images/laws/underdog.png" alt=""><div><div class="lt">Underdog</div><div class="ld">The side with less HP deals 3 more damage.</div></div></div>
+  </div>
+</section>
+
+<section id="logo">
+  <h2>Logo &amp; key art</h2>
+  <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));">
+    <div class="wide"><img src="images/logo.png" alt="Logo on dark"><br><a class="btn" href="images/logo.png" download>Logo 800 px</a><a class="btn" href="images/logo_2x.png" download>Logo 1600 px</a></div>
+    <div class="wide light"><img src="images/logo.png" alt="Logo on light"></div>
+    <div class="wide" style="grid-column: 1 / -1;"><img src="images/keyart.png" alt="Key art" style="image-rendering:auto"><br><a class="btn" href="images/keyart.png" download>Key art 1920×1080</a></div>
+  </div>
+  <h3>Palette</h3>
+  <div class="swatches">
+    <span style="background:#26221e">26221e</span><span style="background:#3d342e">3d342e</span><span style="background:#49443f">49443f</span><span style="background:#716e67">716e67</span>
+    <span style="background:#e4ded8">e4ded8</span><span style="background:#f3ebdb">f3ebdb</span><span style="background:#cea056">cea056</span><span style="background:#9d7134">9d7134</span>
+    <span style="background:#be3f3e">be3f3e</span><span style="background:#862c2b">862c2b</span><span style="background:#7095a7">7095a7</span><span style="background:#506d7c">506d7c</span>
+    <span style="background:#738c6d">738c6d</span><span style="background:#495b48">495b48</span><span style="background:#9f7e9e">9f7e9e</span><span style="background:#6e5570">6e5570</span>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="panel">
+    <table>
+      <tr><th>Press &amp; business</th><td><a href="mailto:tutevych5@gmail.com">tutevych5@gmail.com</a></td></tr>
+      <tr><th>Store page</th><td class="tba">to be announced</td></tr>
+      <tr><th>Social</th><td class="tba">to be announced</td></tr>
+    </table>
+    <p style="margin-bottom:0">You are welcome to use everything on this page in articles, videos and streams about Deck &amp; Claws.</p>
+  </div>
+</section>
+
+</main>
+<footer>Deck &amp; Claws — press kit · Big Bite Games</footer>
+<div id="zoom"></div>
+<script>
+(function () {
+  var zoom = document.getElementById('zoom');
+  function close() { zoom.classList.remove('on'); zoom.innerHTML = ''; }
+  document.querySelectorAll('.gif img, .gif video').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      var big = el.cloneNode(false);
+      big.removeAttribute('loading');
+      zoom.innerHTML = ''; zoom.appendChild(big); zoom.classList.add('on');
+      if (big.play) { big.muted = true; big.play(); }
+    });
+  });
+  zoom.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+</body>
+</html>
